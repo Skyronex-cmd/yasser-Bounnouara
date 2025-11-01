@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio | Yasser Bounnouara</title>
+
+  <!-- Styles colorés et modernes -->
+  <style>
+    :root{
+      --bg:#0f1724; /* dark blue */
+      --card:#0b1220;
+      --accent1:#7c3aed; /* violet */
+      --accent2:#06b6d4; /* cyan */
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --glass-strong: rgba(255,255,255,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 8%),
+                  radial-gradient(1000px 500px at 90% 85%, rgba(6,182,212,0.08), transparent 6%),
+                  var(--bg);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* Card */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+    }
+
+    header.card{
+      grid-column: 1 / -1;
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .avatar{
+      width:96px;height:96px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:28px;color:white;
+      box-shadow: 0 8px 30px rgba(124,58,237,0.18);
+    }
+    header h1{margin:0;font-size:22px}
+    header p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Left column content */
+    .main{
+      display:flex;flex-direction:column;gap:18px;
+    }
+
+    /* Skills list */
+    .skills{
+      display:flex;flex-wrap:wrap;gap:10px;
+    }
+    .skill{
+      padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;
+      background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      cursor:pointer;transition:transform .22s ease, box-shadow .22s;
+    }
+    .skill:hover{transform:translateY(-5px); box-shadow: 0 10px 30px rgba(7,11,22,0.6);}
+
+    h3{margin:0 0 10px 0;color:var(--accent1)}
+
+    /* Project area - colorful tabs */
+    .projects{
+      display:grid;gap:12px;
+    }
+    .project-card{
+      background:linear-gradient(180deg,var(--glass), var(--glass-strong));
+      padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Code blocks */
+    pre{
+      background:#071129;padding:12px;border-radius:8px;overflow:auto;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      font-size:13px;color:#d6e9ff;margin:0;border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* Layout right column */
+    aside{
+      display:flex;flex-direction:column;gap:18px;
+      position:sticky;top:28px;
+      height:fit-content;
+    }
+
+    /* Buttons */
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;border:none;font-weight:700;cursor:pointer;box-shadow:0 8px 26px rgba(6,182,212,0.08);
+    }
+    .btn.ghost{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);font-weight:600;color:var(--muted);
+    }
+
+    /* Small helpers */
+    .muted{color:var(--muted);font-size:13px}
+    .row{display:flex;gap:12px;align-items:center}
+    .spaced{display:flex;justify-content:space-between;align-items:center}
+
+    /* Mini interactive areas */
+    .game-area, .form-area, .crud-area, .react-area{
+      margin-top:10px;
+    }
+
+    input, textarea, select{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;
+      outline:none;font-size:14px;margin-top:6px;
+    }
+
+    label{font-size:13px;color:var(--muted)}
+
+    /* Table (for simulated PHP/CRUD) */
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:8px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left;font-size:13px}
+    th{color:var(--muted);font-weight:600}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .container{grid-template-columns:1fr; padding:12px}
+      aside{position:relative; top:auto}
+    }
+
+    /* small animation */
+    .pulse{
+      animation:pulse 2.6s infinite;
+    }
+    @keyframes pulse{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-6px)}
+      100%{transform:translateY(0)}
+    }
+
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="avatar">YB</div>
+      <div>
+        <h1>Yasser Bounnouara</h1>
+        <p>Étudiant Développement Digital — <strong>Full Stack</strong> (HTML · CSS · JS · PHP · React · Python)</p>
+        <div style="margin-top:8px" class="muted">Email: <a href="mailto:yasserbounnouara@gmail.com" style="color:inherit;text-decoration:underline">yasserbounnouara@gmail.com</a> · OFPPT - 2ème année</div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Présentation -->
+      <section class="card">
+        <div class="spaced">
+          <h3>Présentation</h3>
+          <div class="muted">Portfolio interactif — mini-projets OFPPT</div>
+        </div>
+        <p class="muted" style="margin-top:10px">
+          Je m'appelle <strong>Yasser</strong>. Ce portfolio contient des mini-projets par compétence — conçus pour être simples, pédagogiques et testables directement.
+          Clique sur une compétence dans la colonne à droite pour afficher le projet correspondant.
+        </p>
+      </section>
+
+      <!-- Projects container -->
+      <section class="card projects" id="projectsContainer">
+        <!-- Placeholder: projects injected or toggled by JS -->
+        <div class="project-card" id="welcomeCard">
+          <div class="row spaced">
+            <div>
+              <h3>Mini-projets intégrés</h3>
+              <div class="muted">Clique sur une compétence (droite) → le projet s'ouvre ici.</div>
+            </div>
+            <div>
+              <button class="btn pulse" onclick="openAllDemo()">Voir démo complète</button>
+            </div>
+          </div>
+          <div style="margin-top:12px;" class="muted">
+            Contenu : Formulaire HTML/CSS, Jeu JS "Devine le nombre", Simu CRUD (PHP style), Composant React, Exemple Python.
+          </div>
+        </div>
+
+        <!-- HTML/CSS Project: Inscription -->
+        <div class="project-card" id="proj-html" style="display:none">
+          <h3>1) Formulaire d'inscription (HTML & CSS)</h3>
+          <div class="muted">Formulaire stylé avec validation front-end (contrôles requis).</div>
+
+          <div class="form-area">
+            <label>Nom complet</label>
+            <input id="f_nom" placeholder="Yasser Bounnouara" />
+            <label>Email</label>
+            <input id="f_email" placeholder="email@exemple.com" />
+            <label>Filière</label>
+            <select id="f_filiere">
+              <option>Développement Digital</option>
+              <option>Réseaux</option>
+              <option>Infographie</option>
+            </select>
+            <label>Motivation (courte)</label>
+            <textarea id="f_motivation" placeholder="Ex: Je souhaite devenir développeur full-stack..." rows="3"></textarea>
+            <div class="row" style="margin-top:10px;gap:10px">
+              <button class="btn" onclick="submitForm()">Valider</button>
+              <button class="btn ghost" onclick="resetForm()">Réinitialiser</button>
+            </div>
+            <div id="formResult" style="margin-top:12px"></div>
+          </div>
+
+          <pre style="margin-top:12px">// Validation simple JS utilisée pour vérifier champs requis avant envoi.</pre>
+        </div>
+
+        <!-- JS Project: Devine le nombre -->
+        <div class="project-card" id="proj-js" style="display:none">
+          <h3>2) Jeu JavaScript — Devine le nombre</h3>
+          <div class="muted">Le but : deviner un nombre aléatoire entre 1 et 100. Score et historique fournis.</div>
+
+          <div class="game-area">
+            <div class="row" style="gap:12px">
+              <label style="width:120px">Plage :</label>
+              <input id="minRange" type="number" value="1" style="max-width:90px"/>
+              <input id="maxRange" type="number" value="100" style="max-width:90px"/>
+              <button class="btn ghost" onclick="resetGame()">Nouvelle partie</button>
+            </div>
+
+            <div style="margin-top:8px;">
+              <label>Ton essai</label>
+              <input id="guessInput" type="number" placeholder="Entrez un nombre" />
+              <div class="row" style="margin-top:8px">
+                <button class="btn" onclick="makeGuess()">Proposer</button>
+                <button class="btn ghost" onclick="showHint()">Indice</button>
+              </div>
+              <div id="gameMsg" style="margin-top:10px" class="muted">Prêt ? Clique "Proposer" après avoir saisi un nombre.</div>
+            </div>
+
+            <div style="margin-top:12px">
+              <strong>Essais :</strong>
+              <div id="history" class="muted" style="white-space:pre-wrap"></div>
+            </div>
+          </div>
+          <pre style="margin-top:12px">// Jeu : fonctionne entièrement en front-end, logique simple et traçage des essais.</pre>
+        </div>
+
+        <!-- PHP Simu Project -->
+        <div class="project-card" id="proj-php" style="display:none">
+          <h3>3) Simu CRUD (style PHP + MySQL) — stockage local</h3>
+          <div class="muted">Formulaire d'ajout d'utilisateur + affichage en tableau. Simulation de base de données via <code>localStorage</code>.</div>
+
+          <div class="crud-area">
+            <label>Nom</label><input id="u_nom" placeholder="Nom">
+            <label>Email</label><input id="u_email" placeholder="email@exemple.com">
+            <div class="row" style="margin-top:10px">
+              <button class="btn" onclick="addUser()">Ajouter</button>
+              <button class="btn ghost" onclick="clearUsers()">Supprimer tout</button>
+            </div>
+
+            <table id="usersTable" style="margin-top:10px">
+              <thead><tr><th>#</th><th>Nom</th><th>Email</th><th>Action</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <pre style="margin-top:12px">// Simule INSERT / SELECT / DELETE. Utile pour montrer logique CRUD sans serveur.</pre>
+        </div>
+
+        <!-- React Project -->
+        <div class="project-card" id="proj-react" style="display:none">
+          <h3>4) Composant React — Gestion de tâches (mini)</h3>
+          <div class="muted">Composant simple avec ajout / suppression d'items (utilise React + ReactDOM via CDN).</div>
+
+          <div id="reactRoot" class="react-area" style="margin-top:12px"></div>
+
+          <pre style="margin-top:12px">// Le code React se trouve en bas du fichier et s’exécute grâce à Babel en-ligne (CDN).</pre>
+        </div>
+
+        <!-- Python example -->
+        <div class="project-card" id="proj-python" style="display:none">
+          <h3>5) Exemple Python — Gestion bibliothèque (script console)</h3>
+          <div class="muted">Exemple prêt pour l’évaluation : ajoute/affiche des livres. Explique la POO si nécessaire.</div>
+
+          <pre>
+# Exemple simple (Python 3)
+bibliotheque = []
+
+def ajouter_livre(titre, auteur):
+    bibliotheque.append({"titre": titre, "auteur": auteur})
+
+ajouter_livre("Le Petit Prince", "Antoine de Saint-Exupéry")
+ajouter_livre("1984", "George Orwell")
+
+print("Livres en bibliothèque :")
+for l in bibliotheque:
+    print("-", l["titre"], "par", l["auteur"])
+          </pre>
+
+        </div>
+      </section>
+
+      <footer>
+        <div class="muted">© 2025 Yasser Bounnouara — Email : yasserbounnouara@gmail.com</div>
+      </footer>
+    </main>
+
+    <!-- Right column: skills & quick links -->
+    <aside>
+      <div class="card">
+        <h3>Compétences</h3>
+        <div class="skills" style="margin-top:10px">
+          <div class="skill" onclick="showProject('proj-html')">HTML & CSS</div>
+          <div class="skill" onclick="showProject('proj-js')">JavaScript</div>
+          <div class="skill" onclick="showProject('proj-php')">PHP / MySQL (simu)</div>
+          <div class="skill" onclick="showProject('proj-react')">React</div>
+          <div class="skill" onclick="showProject('proj-python')">Python</div>
+          <div class="skill" onclick="showProject('proj-html')">JSON · Git</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row spaced">
+          <div>
+            <h3>Télécharger</h3>
+            <div class="muted">Exporter cette page en PDF pour l'envoyer au professeur.</div>
+          </div>
+        </div>
+        <div style="margin-top:12px" class="row">
+          <button class="btn" onclick="window.print()">Télécharger (Print → Save as PDF)</button>
+          <button class="btn ghost" onclick="openAllDemo()">Afficher tous</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Contact</h3>
+        <div class="muted" style="margin-top:8px">yasserbounnouara@gmail.com</div>
+        <div class="muted" style="margin-top:8px">OFPPT - Dév. Digital - 2ᵉ année</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Scripts : logique JS pour les mini-projets + React (CDN + Babel) -->
+  <script>
+    /* ---------- Helpers UI ---------- */
+    function hideAllProjects(){
+      document.querySelectorAll('#projectsContainer > .project-card').forEach(div=>{
+        if(div.id !== 'welcomeCard') div.style.display = 'none';
+      });
+      document.getElementById('welcomeCard').style.display = 'none';
+    }
+    function showProject(id){
+      hideAllProjects();
+      const el = document.getElementById(id);
+      if(el) el.style.display = 'block';
+      // scroll into view
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    function openAllDemo(){
+      // show all projects quickly (stacked)
+      document.querySelectorAll('#projectsContainer > .project-card').forEach(div=>{
+        div.style.display = 'block';
+      });
+      document.getElementById('welcomeCard').style.display = 'none';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    /* ---------- HTML/CSS Form logic ---------- */
+    function submitForm(){
+      const nom = document.getElementById('f_nom').value.trim();
+      const email = document.getElementById('f_email').value.trim();
+      const filiere = document.getElementById('f_filiere').value;
+      const motivation = document.getElementById('f_motivation').value.trim();
+      const res = document.getElementById('formResult');
+
+      // simple validations
+      if(nom.length < 3){ res.innerHTML = '<span class="muted">Le nom est trop court.</span>'; return; }
+      if(!email.includes('@') || email.length < 6){ res.innerHTML = '<span class="muted">Email invalide.</span>'; return; }
+      if(motivation.length < 10){ res.innerHTML = '<span class="muted">Motivation trop courte (min 10 caractères).</span>'; return; }
+
+      // show result (simuler envoi)
+      res.innerHTML = '<div style="padding:10px;border-radius:8px;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:white">Formulaire validé — ' + nom + ' ('+ email +') enregistré pour ' + filiere + '.</div>';
+      // reset lightly
+      setTimeout(()=>{ document.getElementById('f_motivation').value = '';}, 400);
+    }
+    function resetForm(){
+      document.getElementById('f_nom').value='';
+      document.getElementById('f_email').value='';
+      document.getElementById('f_motivation').value='';
+      document.getElementById('formResult').innerHTML='';
+    }
+
+    /* ---------- JavaScript game: Devine le nombre ---------- */
+    let secret = null;
+    let attempts = [];
+    function resetGame(){
+      const min = parseInt(document.getElementById('minRange').value) || 1;
+      const max = parseInt(document.getElementById('maxRange').value) || 100;
+      if(max <= min){ alert('Assure-toi que max > min'); return; }
+      secret = Math.floor(Math.random()*(max-min+1)) + min;
+      attempts = [];
+      document.getElementById('history').innerText = '';
+      document.getElementById('gameMsg').innerText = `Nouvelle partie : devine un nombre entre ${min} et ${max}. Bonne chance !`;
+    }
+    function makeGuess(){
+      if(secret === null) resetGame();
+      const val = Number(document.getElementById('guessInput').value);
+      if(!val){ document.getElementById('gameMsg').innerText = 'Entre un nombre valide.'; return; }
+      attempts.push(val);
+      if(val === secret){
+        document.getElementById('gameMsg').innerText = `Bravo ! Tu as trouvé ${secret} en ${attempts.length} essais.`;
+        document.getElementById('history').innerText = attempts.join(' → ');
+        // small celebration: show confetti? (simple)
+        flashWin();
+        secret = null; // for next round
+      } else if(val < secret){
+        document.getElementById('gameMsg').innerText = 'Trop petit.';
+        document.getElementById('history').innerText = attempts.join(' → ');
+      } else {
+        document.getElementById('gameMsg').innerText = 'Trop grand.';
+        document.getElementById('history').innerText = attempts.join(' → ');
+      }
+      document.getElementById('guessInput').value = '';
+    }
+    function showHint(){
+      if(secret === null){ document.getElementById('gameMsg').innerText = 'Démarre une partie d\'abord (Nouvelle partie).'; return; }
+      // indice simple : pair/impair et plus/moins proche
+      const parity = (secret % 2 === 0) ? 'pair' : 'impair';
+      document.getElementById('gameMsg').innerText = 'Indice : le nombre est ' + parity + '.';
+    }
+    function flashWin(){
+      // simple flash by changing background of game area
+      const area = document.querySelector('#proj-js .game-area');
+      if(!area) return;
+      const old = area.style.boxShadow;
+      area.style.boxShadow = '0 0 0 6px rgba(124,58,237,0.12)';
+      setTimeout(()=> area.style.boxShadow = old, 900);
+    }
+
+    /* ---------- Simu PHP CRUD via localStorage ---------- */
+    const STORAGE_KEY = 'yb_users_demo_v1';
+    function loadUsers(){
+      const data = localStorage.getItem(STORAGE_KEY);
+      try{
+        return data ? JSON.parse(data) : [];
+      }catch(e){ return []; }
+    }
+    function saveUsers(list){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+    function renderUsers(){
+      const tbody = document.querySelector('#usersTable tbody');
+      tbody.innerHTML = '';
+      const users = loadUsers();
+      users.forEach((u,i)=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${i+1}</td><td>${escapeHtml(u.nom)}</td><td>${escapeHtml(u.email)}</td>
+          <td><button class="btn ghost" onclick="deleteUser(${i})">Suppr</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+    function addUser(){
+      const nom = document.getElementById('u_nom').value.trim();
+      const email = document.getElementById('u_email').value.trim();
+      if(nom.length<2){ alert('Nom trop court'); return; }
+      if(!email.includes('@')){ alert('Email invalide'); return; }
+      const users = loadUsers();
+      users.push({nom,email});
+      saveUsers(users);
+      document.getElementById('u_nom').value=''; document.getElementById('u_email').value='';
+      renderUsers();
+    }
+    function deleteUser(idx){
+      const users = loadUsers();
+      users.splice(idx,1);
+      saveUsers(users);
+      renderUsers();
+    }
+    function clearUsers(){
+      if(!confirm('Supprimer tous les utilisateurs ?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderUsers();
+    }
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    // init CRUD view
+    renderUsers();
+
+    /* ---------- React demo (CDN + Babel) ---------- */
+    // We'll inject the React small app later (after CDN load). Just reserve root.
+  </script>
+
+  <!-- React + ReactDOM + Babel (UMD) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- React code in JSX (Babel) -->
+  <script type="text/babel">
+    const { useState } = React;
+
+    function TodoMini(){
+      const [items, setItems] = useState([]);
+      const [text, setText] = useState('');
+
+      function addItem(){
+        if(text.trim().length < 1) return;
+        setItems(prev => [...prev, text.trim()]);
+        setText('');
+      }
+      function removeAt(i){
+        setItems(prev => prev.filter((_,idx)=>idx!==i));
+      }
+
+      return (
+        <div style={{padding:8}}>
+          <h4 style={{marginTop:0}}>Mini gestion de tâches</h4>
+          <div style={{display:'flex',gap:8,marginBottom:8}}>
+            <input value={text} onChange={e=>setText(e.target.value)} placeholder="Nouvelle tâche" style={{flex:1,padding:8,borderRadius:8}} />
+            <button className="btn" onClick={addItem}>Ajouter</button>
+          </div>
+          <ul style={{paddingLeft:18, margin:0}}>
+            {items.length===0 && <li className="muted">Aucune tâche (ajoute en haut)</li>}
+            {items.map((it,i)=>(
+              <li key={i} style={{marginBottom:6,display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+                <span>{it}</span>
+                <button className="btn ghost" onClick={()=>removeAt(i)}>Suppr</button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    // Render React app into the reserved root
+    ReactDOM.createRoot(document.getElementById('reactRoot')).render(<TodoMini />);
+  </script>
+
+  <!-- Petit script pour afficher par défaut la section JS (optionnel) -->
+  <script>
+    // Show JS project by default for demonstration
+    // Commenter la ligne suivante si tu veux la page vide au départ
+    // showProject('proj-js');
+  </script>
+</body>
+</html>
